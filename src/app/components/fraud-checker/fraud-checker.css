@@ -1,0 +1,95 @@
+.checker-card {
+  max-width: 640px;
+  margin: 2rem auto;
+  padding: 2rem;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 20px 45px rgba(15, 23, 42, 0.12);
+}
+
+h1 {
+  margin: 0 0 0.5rem;
+  font-size: 1.8rem;
+  color: #0f172a;
+}
+
+.subtitle {
+  margin-bottom: 1.5rem;
+  color: #475569;
+}
+
+form {
+  display: grid;
+  gap: 1rem;
+}
+
+label {
+  font-weight: 600;
+  color: #1f2937;
+}
+
+select,
+input {
+  width: 100%;
+  padding: 0.8rem 1rem;
+  border: 1px solid #cbd5e1;
+  border-radius: 10px;
+  font-size: 1rem;
+}
+
+.input-group {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.input-group span {
+  color: #64748b;
+  font-weight: 600;
+}
+
+button {
+  padding: 0.9rem 1.25rem;
+  border: none;
+  border-radius: 10px;
+  background: #2563eb;
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.7;
+  cursor: wait;
+}
+
+.info-box {
+  padding: 1rem;
+  border-radius: 10px;
+  background: #eff6ff;
+  color: #1d4ed8;
+}
+
+.message {
+  margin-top: 1rem;
+  padding: 0.9rem 1rem;
+  border-radius: 10px;
+}
+
+.message.error {
+  background: #fee2e2;
+  color: #b91c1c;
+}
+
+.result {
+  margin-top: 1rem;
+  padding: 1rem;
+  border-radius: 10px;
+  background: #ecfdf3;
+  color: #166534;
+}
+
+.result.danger {
+  background: #fef2f2;
+  color: #991b1b;
+}

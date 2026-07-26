@@ -1,0 +1,55 @@
+<section class="checker-card">
+  <h1>Vérification de sécurité Mobile Money</h1>
+  <p class="subtitle">Vérifiez rapidement une transaction avant validation.</p>
+
+  <form (ngSubmit)="onSubmit()" #fraudForm="ngForm">
+    <label for="type">Type d'opération</label>
+    <select id="type" name="type" [(ngModel)]="form().type">
+      @for (option of operationTypes; track option) {
+        <option [value]="option">{{ operationLabels[option] }}</option>
+      }
+    </select>
+
+    <label for="oldbalanceOrg">Solde actuel</label>
+    <div class="input-group">
+      <input id="oldbalanceOrg" name="oldbalanceOrg" type="number" min="0" [(ngModel)]="form().oldbalanceOrg" />
+      <span>FCFA</span>
+    </div>
+
+    <label for="amount">Montant de l'opération</label>
+    <div class="input-group">
+      <input id="amount" name="amount" type="number" min="0" [(ngModel)]="form().amount" />
+      <span>FCFA</span>
+    </div>
+
+    <div class="info-box">
+      <p><strong>Nouveau solde estimé :</strong> {{ calculatedBalance }} FCFA</p>
+      <p>Ce montant est calculé automatiquement à partir du solde actuel et du montant saisi.</p>
+    </div>
+
+    <button type="submit" [disabled]="loading()">
+      @if (loading()) {
+        Analyse en cours...
+      } @else {
+        Analyser la transaction
+      }
+    </button>
+  </form>
+
+  @if (error()) {
+    <div class="message error">{{ error() }}</div>
+  }
+
+  @if (result(); as response) {
+    <div class="result" [class.danger]="response.status === 'danger'">
+      @if (response.status === 'safe') {
+        <h2>🟢 Transaction normale</h2>
+      } @else {
+        <h2>🔴 Transaction suspecte</h2>
+      }
+      <p>{{ response.message }}</p>
+      <p><strong>Risque :</strong> {{ response.risk }}</p>
+      <p><strong>Probabilité :</strong> {{ probabilityPercent }}%</p>
+    </div>
+  }
+</section>
